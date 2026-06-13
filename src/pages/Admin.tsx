@@ -72,9 +72,21 @@ export default function Admin() {
 
   return (
     <div className="container" style={{ paddingBottom: '60px' }}>
-      <div className="page-header">
-        <h1>Admin Dashboard</h1>
-        <p>Manage all lost and found reports. Resolve completed cases or delete spam.</p>
+      <div className="page-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+        <div style={{ textAlign: 'left' }}>
+          <h1>Admin Dashboard</h1>
+          <p>Manage all lost and found reports. Resolve completed cases or delete spam.</p>
+        </div>
+        <button 
+          className="btn-primary" 
+          style={{ backgroundColor: 'rgba(239, 68, 68, 0.2)', color: 'var(--danger)', border: '1px solid rgba(239, 68, 68, 0.3)' }}
+          onClick={async () => {
+            await supabase.auth.signOut();
+            window.location.href = '/login';
+          }}
+        >
+          Sign Out
+        </button>
       </div>
 
       {loading ? (
